@@ -1,0 +1,9 @@
+services:
+  ollama-wol-proxy:
+    build: .
+    container_name: ollama-wol-proxy
+    restart: unless-stopped
+    # Host networking is required so UDP Wake-on-LAN broadcasts reach the LAN.
+    network_mode: host
+    env_file:
+      - .env
